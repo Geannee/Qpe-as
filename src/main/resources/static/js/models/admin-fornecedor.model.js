@@ -1,6 +1,4 @@
 // ── ADMIN FORNECEDOR MODEL ──────────────────────────────────────────────────
-// Persistência em localStorage dos dados de fornecedores de peças
-// ─────────────────────────────────────────────────────────────────────────────
 
 const AdminFornecedorModel = {
 
@@ -10,19 +8,27 @@ const AdminFornecedorModel = {
     return JSON.parse(localStorage.getItem(this._key) || '[]');
   },
 
-  salvarFornecedor(dados) {
+  _salvar(lista) {
+    localStorage.setItem(this._key, JSON.stringify(lista));
+  },
+
+  incluirFornecedor(dados) {
     const lista = this.getFornecedores();
     lista.push({ ...dados, id: Date.now() });
-    localStorage.setItem(this._key, JSON.stringify(lista));
+    this._salvar(lista);
+  },
+
+  atualizarFornecedor(id, dados) {
+    const lista = this.getFornecedores().map(f => f.id === id ? { ...dados, id } : f);
+    this._salvar(lista);
   },
 
   excluirFornecedor(id) {
-    const lista = this.getFornecedores().filter(f => f.id !== id);
-    localStorage.setItem(this._key, JSON.stringify(lista));
+    this._salvar(this.getFornecedores().filter(f => f.id !== id));
   },
 
-  cnpjExiste(cnpj) {
+  cnpjExiste(cnpj, ignorarId = null) {
     const raw = cnpj.replace(/\D/g, '');
-    return this.getFornecedores().some(f => f.cnpj.replace(/\D/g, '') === raw);
+    return this.getFornecedores().some(f => f.id !== ignorarId && f.cnpj.replace(/\D/g, '') === raw);
   }
 };

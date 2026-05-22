@@ -43,11 +43,11 @@ const CreditoController = {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>⏳</span> Enviando...';
+    btn.innerHTML = 'Enviando...';
 
     setTimeout(() => {
       btn.disabled = false;
-      btn.innerHTML = '<span>💳</span> Enviar Solicitação';
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18" style="vertical-align:middle;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 21z"/></svg> Enviar Solicitação';
 
       const protocolo = 'CRE-' + String(Math.floor(Math.random() * 9000) + 1000);
       CreditoView.mostrarModal(limite.value, protocolo);

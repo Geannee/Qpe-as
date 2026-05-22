@@ -1,0 +1,64 @@
+/* ── Heroicons – sistema de ícones SVG ─────────────────────────────── */
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.icon svg {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Tamanhos fixos */
+.icon-16 svg { width: 16px; height: 16px; }
+.icon-18 svg { width: 18px; height: 18px; }
+.icon-20 svg { width: 20px; height: 20px; }
+.icon-24 svg { width: 24px; height: 24px; }
+.icon-28 svg { width: 28px; height: 28px; }
+.icon-32 svg { width: 32px; height: 32px; }
+.icon-40 svg { width: 40px; height: 40px; }
+
+/* Ícone em bloco centralizado (ex: cards, avatares) */
+.icon-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícone coração no footer */
+.icon-heart svg {
+  width: 14px;
+  height: 14px;
+  color: #e74c3c;
+  fill: #e74c3c;
+  stroke: none;
+}
+
+/* Botão de olho (campo senha) */
+.btn-toggle-pw .icon svg,
+.toggle-pw .icon svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+/* Animações */
+@keyframes icon-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.icon-spin svg {
+  animation: icon-spin 1s linear infinite;
+}
+
+/* Espaçamento quando ícone precede texto */
+.icon + * {
+  margin-left: 0.35em;
+}

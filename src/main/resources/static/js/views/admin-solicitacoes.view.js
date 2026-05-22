@@ -64,7 +64,7 @@ const SolicitacoesView = {
       <div class="sol-painel">
 
         <div class="sol-secao">
-          <div class="sol-secao-titulo">🏢 Dados da Empresa</div>
+          <div class="sol-secao-titulo">Dados da Empresa</div>
           <div class="sol-grid">
             <div class="sol-campo"><span class="sol-label">CNPJ</span><span class="sol-valor">${s.cnpj}</span></div>
             <div class="sol-campo"><span class="sol-label">Razão Social</span><span class="sol-valor">${s.razao}</span></div>
@@ -74,7 +74,7 @@ const SolicitacoesView = {
         </div>
 
         <div class="sol-secao">
-          <div class="sol-secao-titulo">📍 Endereço</div>
+          <div class="sol-secao-titulo">Endereço</div>
           <div class="sol-grid">
             <div class="sol-campo"><span class="sol-label">Logradouro</span><span class="sol-valor">${s.logradouro}, ${s.numero}</span></div>
             <div class="sol-campo"><span class="sol-label">Bairro</span><span class="sol-valor">${s.bairro}</span></div>
@@ -84,7 +84,7 @@ const SolicitacoesView = {
         </div>
 
         <div class="sol-secao">
-          <div class="sol-secao-titulo">👤 Responsável</div>
+          <div class="sol-secao-titulo">Responsável</div>
           <div class="sol-grid">
             <div class="sol-campo"><span class="sol-label">Nome</span><span class="sol-valor">${s.responsavel}</span></div>
             <div class="sol-campo"><span class="sol-label">Telefone</span><span class="sol-valor">${s.telefone}</span></div>
@@ -99,12 +99,12 @@ const SolicitacoesView = {
             <button class="btn-aprovar" id="btn-aprovar-${s.id}"
               onclick="SolicitacoesController.aprovar('${s.id}')"
               ${!podeAprovar ? 'disabled' : ''}>
-              ✅ Aprovar cadastro
+              Aprovar cadastro
             </button>
             <button class="btn-recusar" id="btn-recusar-${s.id}"
               onclick="SolicitacoesController.recusar('${s.id}')"
               ${!podeRecusar ? 'disabled' : ''}>
-              ❌ Recusar cadastro
+              Recusar cadastro
             </button>
           </div>
           ${s.dataDecisao ? `<div class="sol-decisao-data">Decisão registrada em ${s.dataDecisao}</div>` : ''}

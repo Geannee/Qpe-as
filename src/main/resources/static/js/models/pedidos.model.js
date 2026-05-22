@@ -67,11 +67,11 @@ const PedidosModel = {
   },
 
   statusIcone: {
-    'Em Separação':         '📦',
-    'Em Viagem':            '🚚',
-    'Aguardando Pagamento': '💳',
-    'Entregue':             '✅',
-    'Cancelado':            '❌'
+    'Em Separação':         '',
+    'Em Viagem':            '',
+    'Aguardando Pagamento': '',
+    'Entregue':             '',
+    'Cancelado':            ''
   },
 
   statusClasse: {

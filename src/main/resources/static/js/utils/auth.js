@@ -9,6 +9,10 @@ const Auth = {
   },
 
   getToken() {
+    return sessionStorage.getItem('qp_token');
+  },
+
+  getPerfil() {
     return sessionStorage.getItem('qp_perfil');
   },
 

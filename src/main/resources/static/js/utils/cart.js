@@ -71,7 +71,7 @@ function addToCart(btn) {
       .replace('R$', '').replace(/\./g, '').replace(',', '.').trim()
   );
   const label  = row.querySelector('.equiv-preco .label').textContent.trim();
-  const icon   = paItem?.querySelector('.pa-icon')?.textContent?.trim() || '⚙';
+  const icon   = paItem?.querySelector('.pa-icon')?.textContent?.trim() || '';
   const name   = paItem?.querySelector('.pa-name')?.textContent?.trim() || '';
 
   const plateEl = document.getElementById('plateDisplay');
@@ -101,7 +101,7 @@ function showCartToast(msg) {
     toast.className = 'cart-toast';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `🛒 ${msg} <a href="carrinho.html" class="toast-link">Ver carrinho →</a>`;
+  toast.innerHTML = `${msg} <a href="carrinho.html" class="toast-link">Ver carrinho →</a>`;
   toast.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
